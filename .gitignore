@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# ===== FRONTEND =====
+/frontend/node_modules/
+/frontend/dist/
+
+/frontend/.env.*
+!/frontend/.env.example
+
+# ===== BACKEND =====
+/backend/node_modules/
+/backend/.env

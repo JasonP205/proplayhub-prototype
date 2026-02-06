@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon/favicon.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Proplay Hub</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="application-name" content="Proplay Hub" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Proplay Hub" />
+    <meta name="description" content="Proplay Hub - Your gaming companion" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Theme Color - Dynamic based on system preference -->
+    <meta
+      name="theme-color"
+      content="oklch(0.984 0.003 247.858)"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="oklch(0.129 0.042 264.695)"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/icon/favicon.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icon/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon/favicon.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/icon/favicon.png" />
+
+    <!-- Manifest -->
+    <!-- <link rel="manifest" href="/manifest.json" /> -->
+  </head>
+  <body>
+    <div
+      class="min-h-screen relative w-full bg-background text-primary-foreground transition-colors duration-300 scrollbar-hide"
+      id="root"
+    ></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 300,
+        easing: 'ease-in-out',
+        once: true,
+        mirror: false,
+      });
+    </script> -->
+  </body>
+</html>

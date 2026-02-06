@@ -1,0 +1,18 @@
+export const avatarUrl = {
+  wyatt: "https://api.dicebear.com/9.x/avataaars/svg?seed=Wyatt",
+  olivia: "https://api.dicebear.com/9.x/avataaars/svg?seed=Olivia",
+  noah: "https://api.dicebear.com/9.x/avataaars/svg?seed=Noah",
+  ava: "https://api.dicebear.com/9.x/avataaars/svg?seed=Ava",
+  liam: "https://api.dicebear.com/9.x/avataaars/svg?seed=Liam",
+  sophia: "https://api.dicebear.com/9.x/avataaars/svg?seed=Sophia",
+  james: "https://api.dicebear.com/9.x/avataaars/svg?seed=James",
+  isabella: "https://api.dicebear.com/9.x/avataaars/svg?seed=Isabella",
+  benjamin: "https://api.dicebear.com/9.x/avataaars/svg?seed=Benjamin",
+  mia: "https://api.dicebear.com/9.x/avataaars/svg?seed=Mia",
+  elijah: "https://api.dicebear.com/9.x/avataaars/svg?seed=Elijah",
+  charlotte: "https://api.dicebear.com/9.x/avataaars/svg?seed=Charlotte",
+  lucas: "https://api.dicebear.com/9.x/avataaars/svg?seed=Lucas",
+  amelia: "https://api.dicebear.com/9.x/avataaars/svg?seed=Amelia",
+  mason: "https://api.dicebear.com/9.x/avataaars/svg?seed=Mason",
+  harper: "https://api.dicebear.com/9.x/avataaars/svg?seed=Harper",
+};
