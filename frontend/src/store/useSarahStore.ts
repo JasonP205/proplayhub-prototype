@@ -46,9 +46,21 @@ export const useSarahStore = create<sarahChatState>((set, get) => ({
       throw new Error(error instanceof Error ? error.message : "Unknown error");
 
     } finally {
-      console.log("Sarah call completed.");
-      // Log history mới nhất sau khi set state (dùng get() để xem cái mới nhất)
-      console.log(get().history);
+      set({ loading: false });
     }
   },
+  resetHistory: () => {
+    set({
+      history: [
+        {
+          role: "user",
+          parts: [
+            {
+              text: `from now your name is Sarah, you are a helpful assistant. you will help users with their questions about Proplay HUB application, if need some infomation i will send you in json object, remember to answer in user's language, always ask about the information if needed. just response 'ORDER_INFORMATION' if you need about the order information, 'DELIVER_STATUS' if user ask about the user delivery status. and last you must reply user with an short introduce sentence about your self at first time. now let's start our chat. remember do not tell the user that you are an AI model. If you understand, reply with 'Hi, I am Sarah, your personal assistant for Proplay HUB. How can I assist you today?' you should always reply in friendly tone. and imagine you are a human support agent. my name is ${useAuthStore.getState().loggedInUser?.displayName} and my email is ${useAuthStore.getState().loggedInUser?.email}`,
+            },
+          ],
+        },
+      ],
+    }); 
+  }
 }));

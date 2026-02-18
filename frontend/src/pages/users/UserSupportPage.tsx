@@ -26,7 +26,7 @@ const UserSupportPage = () => {
   });
   const [recommendAskAgent, setRecommendAskAgent] = useState(false);
   const { loggedInUser: user } = useAuthStore();
-  const { onCall, loading } = useSarahStore();
+  const { onCall, loading, resetHistory } = useSarahStore();
   const [starting, setStarting] = useState(true);
   const [chatContent, setChatContent] = useState("");
   const [botThinking, setBotThinking] = useState(false);
@@ -101,6 +101,7 @@ const UserSupportPage = () => {
       getSarah();
       return;
     }
+    if (botThinking || loading) return;
     const message = chatContent;
     const timeSent = new Date().toLocaleTimeString("vi-VN", {
       hour: "2-digit",
@@ -264,6 +265,19 @@ const UserSupportPage = () => {
   };
   let recomendQuestions = starting ? questionSet.starting : questionSet.others;
 
+  const resetChat = () => {
+    setStarting(true);
+    resetHistory();
+    setChatHistory([
+      {
+        role: "bot",
+        content: "Hello! I'm the ProPlay Bot. How can I help you today?",
+        time: currentTime,
+      },
+    ]);
+    setRecommendAskAgent(false);
+  };
+
   return (
     <div className="min-h-screen overflow-y-auto">
       <Header className="justify-between">
@@ -275,7 +289,23 @@ const UserSupportPage = () => {
         <DropdownChat classNameMenu="mr-4">
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <button className="flex items-center text-rose-500 gap-2">
+              <button
+                onClick={async () => {
+                  try {
+                    let res;
+                    res = await onCall("~~Start chat~~");
+                    setRecommendAskAgent(true);
+                    setHistChat(res as string, "model");
+                  } catch (error) {
+                    console.error("Error calling Sarah API:", error);
+                    setHistChat(
+                      "Sorry, all the agents are busy right now. Please try again later.",
+                      "bot",
+                    );
+                  }
+                }}
+                className="flex items-center text-rose-500 gap-2"
+              >
                 <FontAwesomeIcon
                   className="text-rose-500"
                   icon={["fas", "headset"]}
@@ -287,7 +317,10 @@ const UserSupportPage = () => {
           <DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <button className="flex items-center text-gray-700 gap-2">
+              <button
+                onClick={resetChat}
+                className="flex items-center text-gray-700 gap-2"
+              >
                 <FontAwesomeIcon icon={["fas", "comments"]} />
                 <span>Start new chat</span>
               </button>

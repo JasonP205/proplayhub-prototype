@@ -285,13 +285,34 @@ html {
     display: none !important;
   }
 
+  .card-xbox {
+    background: linear-gradient(135deg, #107c10 0%, #3a9a3a 100%);
+  }
+  .card-psn {
+    background: linear-gradient(135deg, #00439c 0%, #0070d1 100%);
+  }
+  .card-riot {
+    background: linear-gradient(135deg, #d13639 0%, #eb0029 100%);
+  }
+  .card-steam {
+    background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
+  }
+  .card-gift { 
+    background: linear-gradient(135deg, #ff6f61 0%, #ff9472 100%);
+  }
+
+  .p-safe-area {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
   /* HTML: <div class="loader"></div> */
   /* HTML: <div class="loader"></div> */
   .loader {
     width: 25px;
     aspect-ratio: 2/1;
     padding: 8px;
-    --_g: no-repeat radial-gradient(circle closest-side, var(--muted-foreground) 90%, #0000);
+    --_g: no-repeat
+      radial-gradient(circle closest-side, var(--muted-foreground) 90%, #0000);
     background:
       var(--_g) 0% 50%,
       var(--_g) 50% 50%,

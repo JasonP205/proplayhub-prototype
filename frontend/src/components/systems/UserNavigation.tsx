@@ -50,7 +50,7 @@ const UserNavigation = ({ className }: UserNavigationProps) => {
   return (
     <div
       className={cn(
-        "fixed bottom-0 border-t border-slate-200/50 dark:border-slate-800 w-full bg-slate-50/50 dark:bg-slate-950/50 flex items-center justify-center gap-4 backdrop-blur-md pb-[env(safe-area-inset-bottom)] pt-2 z-50",
+        "fixed bottom-0 border-t border-slate-200/50 dark:border-slate-800 w-full bg-slate-50/50 dark:bg-slate-950/50 flex items-center justify-center gap-4 backdrop-blur-md p-safe-area pt-2 z-50",
         className,
       )}
     >

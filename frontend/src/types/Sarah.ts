@@ -8,4 +8,5 @@ export interface sarahChatState {
     history: sarahChatType[];
     loading: boolean;
     onCall: (contents: string) => Promise<string | undefined>;
+    resetHistory: () => void;
 }
